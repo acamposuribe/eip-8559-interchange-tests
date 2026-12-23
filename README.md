@@ -101,7 +101,7 @@ docs/                    Runner contract, interpretation choices, contribution g
 
 The real **EthStaker deposit CLI** was tested at a pinned revision: **53 checks, 39 matched expectations, 6 malformed-record validation failures, and 8 separately labeled interpretation differences**. Its 12 existing module tests pass. The six cases represent one validation-hardening finding, not six security vulnerabilities.
 
-A minimal upstream fix and regression tests are prepared locally. This integration exercises history export and PoP leaf reservation—not a full validator signer. [Results, reproduction commands, and limitations](docs/ETHSTAKER_INTEGRATION.md).
+The validation-hardening proposal is reported in [EthStaker issue #844](https://github.com/ethstaker/ethstaker-deposit-cli/issues/844), with a minimal patch and regression tests available for review. No upstream acceptance is claimed. This integration exercises history export and PoP leaf reservation—not a full validator signer. [Results, reproduction commands, and limitations](docs/ETHSTAKER_INTEGRATION.md).
 
 ## For client developers
 

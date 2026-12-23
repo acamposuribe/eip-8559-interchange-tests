@@ -1,4 +1,4 @@
-<!-- Draft only: nothing has been posted. Replace REPOSITORY_URL and SUITE_COMMIT with the published supporting repository URL and an immutable commit before posting. -->
+> Posted upstream as [ethstaker/ethstaker-deposit-cli#844](https://github.com/ethstaker/ethstaker-deposit-cli/issues/844). Supporting evidence is pinned to commit `23232bc514127edfa959738cabba106b17207543`. This file records the submitted issue; it is not an upstream acceptance.
 
 # EIP-8559: clarify validation of malformed history records before PoP leaf reservation
 
@@ -29,24 +29,26 @@ The tests use synthetic public-key identities, temporary files, and controlled c
 
 The proposed hardening is to reject these records before reservation/update: require the mandatory history arrays, endpoint string types, and `0 <= first <= last < 2**32`.
 
-The records appear invalid under the EIP-8559 schema/range prose. However, the draft does not state a universal explicit MUST-reject-malformed requirement, and I understand this helper is not a full interchange importer.
+The records appear invalid under the [EIP-8559 schema/range prose](https://github.com/ethereum/EIPs/blob/a38a2ca2e7cd25b32281c1c55eeccc290a2e77f8/EIPS/eip-8559.md#specification). However, the draft does not state a universal explicit MUST-reject-malformed requirement, and I understand this helper is not a full interchange importer.
 
 **Is accepting these inputs intentional for this API, or would this narrowly scoped validation change be useful?**
 
 ## Reproduction, tests, and proposed patch
 
-Everything is available in the [supporting repository](REPOSITORY_URL), in case the fixtures are useful independently:
+Everything is available in the [supporting repository](https://github.com/acamposuribe/eip-8559-interchange-tests), in case the fixtures are useful independently:
 
-- [Reproduction commands, observations, and limitations](REPOSITORY_URL/blob/SUITE_COMMIT/docs/ETHSTAKER_INTEGRATION.md).
-- [Language-independent negative fixtures](REPOSITORY_URL/tree/SUITE_COMMIT/tests/generated/eip8559/should_fail).
-- [Small two-file patch, including six native regression tests](REPOSITORY_URL/blob/SUITE_COMMIT/contributions/ethstaker-deposit-cli/validation.patch).
-- [Before/after test instructions](REPOSITORY_URL/blob/SUITE_COMMIT/contributions/ethstaker-deposit-cli/README.md).
+- [Reproduction commands, observations, and limitations](https://github.com/acamposuribe/eip-8559-interchange-tests/blob/23232bc514127edfa959738cabba106b17207543/docs/ETHSTAKER_INTEGRATION.md).
+- [Language-independent negative fixtures](https://github.com/acamposuribe/eip-8559-interchange-tests/tree/23232bc514127edfa959738cabba106b17207543/tests/generated/eip8559/should_fail).
+- [Small two-file patch, including six native regression tests](https://github.com/acamposuribe/eip-8559-interchange-tests/blob/23232bc514127edfa959738cabba106b17207543/contributions/ethstaker-deposit-cli/validation.patch).
+- [Before/after test instructions](https://github.com/acamposuribe/eip-8559-interchange-tests/blob/23232bc514127edfa959738cabba106b17207543/contributions/ethstaker-deposit-cli/README.md).
 
 The agent executed these checks locally:
 
 - The existing 12 tests in `tests/test_signing_protection.py` pass unchanged.
 - The six added regression cases fail against the original implementation.
 - With the proposed patch, all 18 module tests pass.
+
+The supporting repository's [CI run](https://github.com/acamposuribe/eip-8559-interchange-tests/actions/runs/51208714614) also passed, including reproduction of the recorded upstream observations and the module tests before/after applying the proposed patch.
 
 The patch adds no runtime dependency and does not change allocation policy, locking, or writing. It does not impose a new canonical decimal spelling. Adopting the larger supporting test suite is not necessary to use the patch or six regression tests.
 

@@ -1,6 +1,8 @@
 # Proposed upstream contribution: validate protection records before PoP reservation
 
-**Status: prepared locally; not submitted, accepted, or merged upstream.**
+**Status: reported in [upstream issue #844](https://github.com/ethstaker/ethstaker-deposit-cli/issues/844); no pull request, acceptance, or merge is claimed.**
+
+[Submitted issue text](ISSUE.md).
 
 Target: `ethstaker/ethstaker-deposit-cli` at `3f8ac0156576b7c19df0183b53991e532c9baea1`.
 
@@ -64,4 +66,4 @@ The six failures are expected evidence of the missing checks, not a successful t
 - [Independent integration report and methodology](../../docs/ETHSTAKER_INTEGRATION.md).
 - [Recorded observations](../../reports/ethstaker-deposit-cli/3f8ac0156576b7c19df0183b53991e532c9baea1.json).
 - This patch is a proposed targeted improvement, not proof of complete EIP-8559 compliance or maintainer agreement.
-- Nothing has been posted externally. Follow upstream's `SECURITY.md` if a maintainer determines that any report should be handled privately.
+- The public validation-hardening report is [issue #844](https://github.com/ethstaker/ethstaker-deposit-cli/issues/844). Follow upstream's `SECURITY.md` if a maintainer determines that further findings should be handled privately.

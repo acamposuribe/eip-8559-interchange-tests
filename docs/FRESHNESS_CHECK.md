@@ -41,7 +41,7 @@ The current [`SECURITY.md`](https://github.com/ethstaker/ethstaker-deposit-cli/b
 
 A narrow public-issue search for `"signing protection" validation` found PR #818, not a separately titled report of these six cases. This is **not** an exhaustive duplicate check and cannot reveal private reports or maintainers' existing plans.
 
-Nothing was submitted or posted. Recommended next step: a short maintainer-first report describing a validation-hardening proposal, the exact revision, six reproductions, and the two-file patch—without calling it a demonstrated exploit or assigning an unsupported severity.
+At the time of this freshness check nothing had been submitted. Subsequently, [upstream issue #844](https://github.com/ethstaker/ethstaker-deposit-cli/issues/844) was opened with the AI-assisted provenance, exact revision, six reproductions, and two-file patch. It describes a validation-hardening proposal, not a demonstrated exploit or an assigned security severity.
 
 ## Primary queries used
 

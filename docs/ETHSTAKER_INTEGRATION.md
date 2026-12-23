@@ -88,7 +88,7 @@ The integration extra installs `eth-utils` because upstream's settings module im
 
 [`contributions/ethstaker-deposit-cli/validation.patch`](../contributions/ethstaker-deposit-cli/validation.patch) contains a minimal validation fix and six regression tests. It retains existing allocation, locking, valid cross-zone ranges, and history preservation, and does not invent a canonical decimal spelling.
 
-See the [local contribution note](../contributions/ethstaker-deposit-cli/README.md) for before/after commands and limits. Nothing has been submitted to upstream, and no maintainer acceptance is claimed.
+See the [local contribution note](../contributions/ethstaker-deposit-cli/README.md) for before/after commands and limits. The proposal is reported in [upstream issue #844](https://github.com/ethstaker/ethstaker-deposit-cli/issues/844); no pull request, acceptance, or merge is claimed.
 
 ## Still unproven
 
