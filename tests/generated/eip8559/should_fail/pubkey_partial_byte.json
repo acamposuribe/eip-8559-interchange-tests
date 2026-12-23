@@ -1,0 +1,33 @@
+{
+  "format_version": "1",
+  "name": "pubkey_partial_byte",
+  "description": "Public keys use byte-aligned prefixed hex.",
+  "spec_refs": [
+    "EIP-8559:specification"
+  ],
+  "profile": "eip8559",
+  "genesis_validators_root": "0x1111111111111111111111111111111111111111111111111111111111111111",
+  "steps": [
+    {
+      "should_succeed": false,
+      "contains_slashable_data": false,
+      "interchange": {
+        "metadata": {
+          "interchange_format_version": "6",
+          "genesis_validators_root": "0x1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "data": [
+          {
+            "pubkey": "0x123",
+            "used_leaf_ranges": [],
+            "signed_blocks": [],
+            "signed_attestations": []
+          }
+        ]
+      },
+      "blocks": [],
+      "attestations": [],
+      "messages": []
+    }
+  ]
+}

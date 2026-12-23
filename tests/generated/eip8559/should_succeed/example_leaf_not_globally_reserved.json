@@ -1,0 +1,39 @@
+{
+  "format_version": "1",
+  "name": "example_leaf_not_globally_reserved",
+  "description": "Leaf 35775 is only blocked when covered by actual history.",
+  "spec_refs": [
+    "EIP-8559:conditions"
+  ],
+  "profile": "eip8559",
+  "genesis_validators_root": "0x1111111111111111111111111111111111111111111111111111111111111111",
+  "steps": [
+    {
+      "should_succeed": true,
+      "contains_slashable_data": false,
+      "interchange": {
+        "metadata": {
+          "interchange_format_version": "6",
+          "genesis_validators_root": "0x1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "data": [
+          {
+            "pubkey": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "used_leaf_ranges": [],
+            "signed_blocks": [],
+            "signed_attestations": []
+          }
+        ]
+      },
+      "blocks": [],
+      "attestations": [],
+      "messages": [
+        {
+          "pubkey": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "leaf_index": "35775",
+          "should_succeed": true
+        }
+      ]
+    }
+  ]
+}

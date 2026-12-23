@@ -1,0 +1,47 @@
+{
+  "format_version": "1",
+  "name": "known_zero_root_can_repeat",
+  "description": "A genuine zero root is known history and distinct from absence.",
+  "spec_refs": [
+    "EIP-8559:conditions"
+  ],
+  "profile": "eip8559",
+  "genesis_validators_root": "0x1111111111111111111111111111111111111111111111111111111111111111",
+  "steps": [
+    {
+      "should_succeed": true,
+      "contains_slashable_data": false,
+      "interchange": {
+        "metadata": {
+          "interchange_format_version": "6",
+          "genesis_validators_root": "0x1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "data": [
+          {
+            "pubkey": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "used_leaf_ranges": [],
+            "signed_blocks": [
+              {
+                "slot": "100",
+                "signing_root": "0x0000000000000000000000000000000000000000000000000000000000000000"
+              }
+            ],
+            "signed_attestations": []
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "pubkey": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "leaf_index": "1",
+          "should_succeed": false,
+          "should_succeed_complete": true,
+          "slot": "100",
+          "signing_root": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "attestations": [],
+      "messages": []
+    }
+  ]
+}

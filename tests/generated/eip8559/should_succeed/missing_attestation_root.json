@@ -1,0 +1,55 @@
+{
+  "format_version": "1",
+  "name": "missing_attestation_root",
+  "description": "An unknown-root imported vote cannot establish a repeat.",
+  "spec_refs": [
+    "EIP-8559:conditions"
+  ],
+  "profile": "eip8559",
+  "genesis_validators_root": "0x1111111111111111111111111111111111111111111111111111111111111111",
+  "steps": [
+    {
+      "should_succeed": true,
+      "contains_slashable_data": false,
+      "interchange": {
+        "metadata": {
+          "interchange_format_version": "6",
+          "genesis_validators_root": "0x1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "data": [
+          {
+            "pubkey": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "used_leaf_ranges": [],
+            "signed_blocks": [],
+            "signed_attestations": [
+              {
+                "source_epoch": "10",
+                "target_epoch": "20"
+              }
+            ]
+          }
+        ]
+      },
+      "blocks": [],
+      "attestations": [
+        {
+          "pubkey": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "leaf_index": "1",
+          "should_succeed": false,
+          "source_epoch": "10",
+          "target_epoch": "20",
+          "signing_root": "0x0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "pubkey": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "leaf_index": "2",
+          "should_succeed": true,
+          "source_epoch": "10",
+          "target_epoch": "21",
+          "signing_root": "0x0202020202020202020202020202020202020202020202020202020202020202"
+        }
+      ],
+      "messages": []
+    }
+  ]
+}

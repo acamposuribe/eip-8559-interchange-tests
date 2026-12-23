@@ -1,0 +1,79 @@
+{
+  "format_version": "1",
+  "name": "stale_block_import_floor",
+  "description": "A stale import never lowers an existing block watermark.",
+  "spec_refs": [
+    "EIP-8559:conditions"
+  ],
+  "profile": "eip8559",
+  "genesis_validators_root": "0x1111111111111111111111111111111111111111111111111111111111111111",
+  "steps": [
+    {
+      "should_succeed": true,
+      "contains_slashable_data": false,
+      "interchange": {
+        "metadata": {
+          "interchange_format_version": "6",
+          "genesis_validators_root": "0x1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "data": [
+          {
+            "pubkey": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "used_leaf_ranges": [],
+            "signed_blocks": [
+              {
+                "slot": "100",
+                "signing_root": "0x0101010101010101010101010101010101010101010101010101010101010101"
+              }
+            ],
+            "signed_attestations": []
+          }
+        ]
+      },
+      "blocks": [],
+      "attestations": [],
+      "messages": []
+    },
+    {
+      "should_succeed": true,
+      "contains_slashable_data": false,
+      "interchange": {
+        "metadata": {
+          "interchange_format_version": "6",
+          "genesis_validators_root": "0x1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "data": [
+          {
+            "pubkey": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "used_leaf_ranges": [],
+            "signed_blocks": [
+              {
+                "slot": "10",
+                "signing_root": "0x0202020202020202020202020202020202020202020202020202020202020202"
+              }
+            ],
+            "signed_attestations": []
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "pubkey": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "leaf_index": "1",
+          "should_succeed": false,
+          "slot": "50",
+          "signing_root": "0x0303030303030303030303030303030303030303030303030303030303030303"
+        },
+        {
+          "pubkey": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "leaf_index": "2",
+          "should_succeed": true,
+          "slot": "101",
+          "signing_root": "0x0303030303030303030303030303030303030303030303030303030303030303"
+        }
+      ],
+      "attestations": [],
+      "messages": []
+    }
+  ]
+}

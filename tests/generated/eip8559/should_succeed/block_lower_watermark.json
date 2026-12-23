@@ -1,0 +1,53 @@
+{
+  "format_version": "1",
+  "name": "block_lower_watermark",
+  "description": "An unknown older block must not be signed after import.",
+  "spec_refs": [
+    "EIP-3076:condition-2"
+  ],
+  "profile": "eip8559",
+  "genesis_validators_root": "0x1111111111111111111111111111111111111111111111111111111111111111",
+  "steps": [
+    {
+      "should_succeed": true,
+      "contains_slashable_data": false,
+      "interchange": {
+        "metadata": {
+          "interchange_format_version": "6",
+          "genesis_validators_root": "0x1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "data": [
+          {
+            "pubkey": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "used_leaf_ranges": [],
+            "signed_blocks": [
+              {
+                "slot": "100",
+                "signing_root": "0x0101010101010101010101010101010101010101010101010101010101010101"
+              }
+            ],
+            "signed_attestations": []
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "pubkey": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "leaf_index": "1",
+          "should_succeed": false,
+          "slot": "99",
+          "signing_root": "0x0202020202020202020202020202020202020202020202020202020202020202"
+        },
+        {
+          "pubkey": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "leaf_index": "2",
+          "should_succeed": true,
+          "slot": "101",
+          "signing_root": "0x0303030303030303030303030303030303030303030303030303030303030303"
+        }
+      ],
+      "attestations": [],
+      "messages": []
+    }
+  ]
+}

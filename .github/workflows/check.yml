@@ -1,0 +1,64 @@
+name: Check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install dependencies
+        run: uv sync --locked --extra dev --python "${{ matrix.python-version }}"
+      - name: Run checks
+        run: uv run --locked make check
+
+  ethstaker-observations:
+    name: Reproduce known upstream observations (not conformance)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out the independent implementation at the tested revision
+        uses: actions/checkout@v4
+        with:
+          repository: ethstaker/ethstaker-deposit-cli
+          ref: 3f8ac0156576b7c19df0183b53991e532c9baea1
+          path: .external/ethstaker-deposit-cli
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - name: Install only integration/test dependencies (no key-generation stack)
+        run: uv sync --locked --extra dev --extra integration --python 3.13
+      - name: Match the recorded six failures and eight interpretation differences
+        run: >-
+          uv run --locked --extra integration python -m eip8559.integrations.ethstaker
+          --checkout .external/ethstaker-deposit-cli
+          --baseline reports/ethstaker-deposit-cli/3f8ac0156576b7c19df0183b53991e532c9baea1.json
+          --output artifacts/ethstaker-observations.json
+      - name: Run the upstream module's own unmodified tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.external/ethstaker-deposit-cli
+        run: >-
+          uv run --locked --extra dev --extra integration pytest --noconftest
+          -c pyproject.toml .external/ethstaker-deposit-cli/tests/test_signing_protection.py -q
+      - name: Apply proposed local fix and run all 18 module regression tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.external/ethstaker-deposit-cli
+        run: |
+          git -C .external/ethstaker-deposit-cli apply --check "$GITHUB_WORKSPACE/contributions/ethstaker-deposit-cli/validation.patch"
+          git -C .external/ethstaker-deposit-cli apply "$GITHUB_WORKSPACE/contributions/ethstaker-deposit-cli/validation.patch"
+          uv run --locked --extra dev --extra integration pytest --noconftest -c pyproject.toml .external/ethstaker-deposit-cli/tests/test_signing_protection.py -q
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ethstaker-observations
+          path: artifacts/ethstaker-observations.json

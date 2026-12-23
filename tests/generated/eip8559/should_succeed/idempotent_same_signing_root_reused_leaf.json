@@ -1,0 +1,51 @@
+{
+  "format_version": "1",
+  "name": "idempotent_same_signing_root_reused_leaf",
+  "description": "Repeat-root exceptions never override imported used leaves.",
+  "spec_refs": [
+    "EIP-8559:conditions"
+  ],
+  "profile": "eip8559",
+  "genesis_validators_root": "0x1111111111111111111111111111111111111111111111111111111111111111",
+  "steps": [
+    {
+      "should_succeed": true,
+      "contains_slashable_data": false,
+      "interchange": {
+        "metadata": {
+          "interchange_format_version": "6",
+          "genesis_validators_root": "0x1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "data": [
+          {
+            "pubkey": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "used_leaf_ranges": [
+              {
+                "first": "7",
+                "last": "7"
+              }
+            ],
+            "signed_blocks": [
+              {
+                "slot": "100",
+                "signing_root": "0x0101010101010101010101010101010101010101010101010101010101010101"
+              }
+            ],
+            "signed_attestations": []
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "pubkey": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "leaf_index": "7",
+          "should_succeed": false,
+          "slot": "100",
+          "signing_root": "0x0101010101010101010101010101010101010101010101010101010101010101"
+        }
+      ],
+      "attestations": [],
+      "messages": []
+    }
+  ]
+}

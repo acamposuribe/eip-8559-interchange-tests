@@ -1,0 +1,63 @@
+diff --git a/ethstaker_deposit/signing_protection.py b/ethstaker_deposit/signing_protection.py
+index cd38b4d..8a38d6c 100644
+--- a/ethstaker_deposit/signing_protection.py
++++ b/ethstaker_deposit/signing_protection.py
+@@ -113,8 +113,19 @@ def _use_pop_leaf(path: str, genesis_validators_root: bytes, pubkey: bytes, last
+         valid = (metadata['interchange_format_version'] == INTERCHANGE_FORMAT_VERSION
+                  and bytes.fromhex(metadata['genesis_validators_root'][2:]) == genesis_validators_root
+                  and len(items) > 0)
+-        used = [(int(leaf_range['first']), int(leaf_range['last']))
+-                for item in items for leaf_range in item['used_leaf_ranges']]
++        used = []
++        for item in items:
++            if not all(isinstance(item[field], list)
++                       for field in ('used_leaf_ranges', 'signed_blocks', 'signed_attestations')):
++                raise ValueError('Key records must contain lists of used leaf ranges, blocks and attestations.')
++            for leaf_range in item['used_leaf_ranges']:
++                first, last = leaf_range['first'], leaf_range['last']
++                if not isinstance(first, str) or not isinstance(last, str):
++                    raise ValueError('Used leaf range endpoints must be strings.')
++                first, last = int(first), int(last)
++                if not 0 <= first <= last < 2**32:
++                    raise ValueError('Used leaf ranges must satisfy 0 <= first <= last < 2**32.')
++                used.append((first, last))
+     except (OSError, KeyError, TypeError, ValueError) as e:
+         raise ValidationError(f"{path} is not a valid EIP-8559 signing protection file: {e}") from e
+     if not valid:
+diff --git a/tests/test_signing_protection.py b/tests/test_signing_protection.py
+index 607237e..f3bdd8a 100644
+--- a/tests/test_signing_protection.py
++++ b/tests/test_signing_protection.py
+@@ -159,6 +159,32 @@ def test_pop_leaf_refuses_a_malformed_file(tmp_path: Path) -> None:
+         use_pop_leaf(str(path), GVR, PUBKEY, 15)
+ 
+ 
++@pytest.mark.parametrize('missing_field, leaf_range', [
++    pytest.param('signed_blocks', None, id='missing_signed_blocks'),
++    pytest.param('signed_attestations', None, id='missing_signed_attestations'),
++    pytest.param(None, {'first': '100', 'last': '99'}, id='inverted'),
++    pytest.param(None, {'first': '4294967296', 'last': '4294967296'}, id='out_of_bounds'),
++    pytest.param(None, {'first': 0, 'last': '20'}, id='numeric_first'),
++    pytest.param(None, {'first': '-1', 'last': '10'}, id='negative_first'),
++])
++def test_pop_leaf_refuses_malformed_key_entries(
++    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, missing_field: str | None, leaf_range: dict | None,
++) -> None:
++    path = tmp_path / 'sp.json'
++    create_signing_protection(str(path), GVR, PUBKEY)
++    interchange = _read(path)
++    if missing_field is not None:
++        del interchange['data'][0][missing_field]
++    else:
++        interchange['data'][0]['used_leaf_ranges'] = [leaf_range]
++    path.write_text(json.dumps(interchange), encoding='utf-8')
++    original = path.read_bytes()
++    monkeypatch.setattr(signing_protection.secrets, 'randbelow', lambda bound: bound - 1)
++    with pytest.raises(ValidationError, match='not a valid EIP-8559 signing protection file'):
++        use_pop_leaf(str(path), GVR, PUBKEY, LAST_LEAF)
++    assert path.read_bytes() == original
++
++
+ _barrier = None
+ 
+ 

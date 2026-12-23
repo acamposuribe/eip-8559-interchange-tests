@@ -1,0 +1,60 @@
+{
+  "format_version": "1",
+  "name": "repeat_block_fresh_leaf_strategy_difference",
+  "description": "Complete history may repeat a known block on a fresh leaf.",
+  "spec_refs": [
+    "EIP-3076:conditions-1-2",
+    "EIP-8559:conditions"
+  ],
+  "profile": "eip8559",
+  "genesis_validators_root": "0x1111111111111111111111111111111111111111111111111111111111111111",
+  "steps": [
+    {
+      "should_succeed": true,
+      "contains_slashable_data": false,
+      "interchange": {
+        "metadata": {
+          "interchange_format_version": "6",
+          "genesis_validators_root": "0x1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "data": [
+          {
+            "pubkey": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "used_leaf_ranges": [
+              {
+                "first": "7",
+                "last": "7"
+              }
+            ],
+            "signed_blocks": [
+              {
+                "slot": "100",
+                "signing_root": "0x0101010101010101010101010101010101010101010101010101010101010101"
+              }
+            ],
+            "signed_attestations": []
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "pubkey": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "leaf_index": "8",
+          "should_succeed": false,
+          "should_succeed_complete": true,
+          "slot": "100",
+          "signing_root": "0x0101010101010101010101010101010101010101010101010101010101010101"
+        },
+        {
+          "pubkey": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "leaf_index": "9",
+          "should_succeed": true,
+          "slot": "101",
+          "signing_root": "0x0202020202020202020202020202020202020202020202020202020202020202"
+        }
+      ],
+      "attestations": [],
+      "messages": []
+    }
+  ]
+}

@@ -1,0 +1,772 @@
+{
+  "format_version": "1",
+  "generator": "eip8559.vectors.build_cases",
+  "case_count": 84,
+  "profiles": {
+    "eip8559": 76,
+    "erc8570-duty": 4,
+    "erc8570-occasional": 4
+  },
+  "files": [
+    {
+      "path": "eip8559/should_fail/attestation_epoch_non_decimal.json",
+      "sha256": "c2d04d4573c2183ea58e9662e2c47d41ee5f00135d654257379b0ec3ecc824bc",
+      "name": "attestation_epoch_non_decimal",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/block_slot_above_uint64.json",
+      "sha256": "99535a8ef7b1919626d5bebe0adfcabd726b1d81f8cf5de8e3c01409aa3a8926",
+      "name": "block_slot_above_uint64",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/block_slot_non_decimal.json",
+      "sha256": "52baf3679654792a1d865472e5948f737229c1c4450ccb340bcd15aa002d93a1",
+      "name": "block_slot_non_decimal",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/first_out_of_bounds_high.json",
+      "sha256": "b44c387c04d664f255e051dc3154b19d7b05bbb0e95130f226ccc452928d10ac",
+      "name": "first_out_of_bounds_high",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/genesis_root_wrong_length.json",
+      "sha256": "b9d91d18e7098567dc5b916af9e321ade59a78680318881f711138115be0dc97",
+      "name": "genesis_root_wrong_length",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/interchange_array.json",
+      "sha256": "fea0756d77b18a38e906245f89714003b238809c42cbc62effb73ae1ea532e38",
+      "name": "interchange_array",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/interchange_null.json",
+      "sha256": "23e5fe14c2d92b89eac20f496ad0dcdc3b39561ccde07652124aba57895907c2",
+      "name": "interchange_null",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/inverted_leaf_range.json",
+      "sha256": "76df14042c0bc0d202146818a9084521fe8d7a7a88a30778de974f7283d08123",
+      "name": "inverted_leaf_range",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/leaf_empty_string.json",
+      "sha256": "405ca980cde0543475859f4907707523399e1a988be58b8cde6258d9616d6d83",
+      "name": "leaf_empty_string",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/leaf_exponent.json",
+      "sha256": "43f8e01e49929d05253d8623726f1b5a0f7bb3196e6d1f5016fd203413bfdc25",
+      "name": "leaf_exponent",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/leaf_fraction.json",
+      "sha256": "7b73e9fe383b3d5c098f41ee1054f948d069ba5e2270928072f4f6d0f760d3c9",
+      "name": "leaf_fraction",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/leaf_hex_not_decimal.json",
+      "sha256": "8a50a9696200e1aebdc81f021d14f913bea74839cd19251c519e0cdd7640967c",
+      "name": "leaf_hex_not_decimal",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/leaf_json_number.json",
+      "sha256": "bea659757a25d9e86cdbb54bdde1ffda9be673a10690e39f0cfd0d4339d03485",
+      "name": "leaf_json_number",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/leaf_negative.json",
+      "sha256": "dfdd8257541e64c7a3121866bf1038e42dbc5087c0831033d9a9fb07e0b1f7a8",
+      "name": "leaf_negative",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/leaf_non_ascii_decimal.json",
+      "sha256": "87995796928d2f11a88cd7da6863590a41d8456af0293a9f2b8240ef31c6d7a8",
+      "name": "leaf_non_ascii_decimal",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/leaf_null_endpoint.json",
+      "sha256": "c4d96d528bf3dadacc3054d445aed78fb848c73593036da3b3eed22d03c32392",
+      "name": "leaf_null_endpoint",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/leaf_out_of_bounds_high.json",
+      "sha256": "41bef8b9e272603b145e39b534fc2501bbc2924ff2a3f065d045e3b5ddf90064",
+      "name": "leaf_out_of_bounds_high",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/leaf_plus_sign.json",
+      "sha256": "6e71cc2acd4ddc8aac29143c522a31f015b0ee28fac3a3556efdc46c3c746a44",
+      "name": "leaf_plus_sign",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/leaf_trailing_newline.json",
+      "sha256": "a5a92e6c9967aba3cede0041007512b2fbfe1dddd61541d7aae2f3163beb5d70",
+      "name": "leaf_trailing_newline",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/leaf_whitespace.json",
+      "sha256": "181233d53db4aba6e18e3c9e7a0a992b75c7086a1fb913bd2fd904339eb71c8f",
+      "name": "leaf_whitespace",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/missing_data.json",
+      "sha256": "2f078d62920e99fa6f94ea05e07114dd9fabcc80b5516f01ed5d8c69e619d08b",
+      "name": "missing_data",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/missing_metadata.json",
+      "sha256": "1aa08573b911f65743d3ed0d7b3de2a9281bb4d0450456154d26c06ad7b32b0c",
+      "name": "missing_metadata",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/missing_pubkey.json",
+      "sha256": "110697e4fa4a5499ff9cd4a3caa56fbf32b036fc6ac10d354a809700a5093b09",
+      "name": "missing_pubkey",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/missing_range_first.json",
+      "sha256": "147550c394f189c186c1184cfb0baa3492e6c8b845fbb222ec33ab1d141ea688",
+      "name": "missing_range_first",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/missing_range_last.json",
+      "sha256": "2f8f6763aeeb3c40837c530ad262061b0aa62ab0d33869c3a188a737e5aa131a",
+      "name": "missing_range_last",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/missing_signed_attestations.json",
+      "sha256": "7f58b4f505500f0c0e02f58768d15983a7c61a916674aa6f7917d5fd7969a3f8",
+      "name": "missing_signed_attestations",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/missing_signed_blocks.json",
+      "sha256": "225869daccd82a3dcc92534eff48065bca0050346f9a1cb11d1e6d88ea2731aa",
+      "name": "missing_signed_blocks",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/missing_used_leaf_ranges.json",
+      "sha256": "6a23b67c0897db395ebc8915bedac070a088110c40dc2841982c53f2d802eb0f",
+      "name": "missing_used_leaf_ranges",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/numeric_version.json",
+      "sha256": "747d499530222bf467ec693eb84bbb94c5902857bb9c7d4a0b160a6413641174",
+      "name": "numeric_version",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/pubkey_non_hex.json",
+      "sha256": "29d71aae17e42a1e8ca7417a1d52a4df545796f1a235b7d38299f78f8f66368e",
+      "name": "pubkey_non_hex",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/pubkey_partial_byte.json",
+      "sha256": "92793d95dcb20d7565f62cf3d6a6ddd5b97b15312331e1ab95490521eaaeeba1",
+      "name": "pubkey_partial_byte",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/ranges_null_not_array.json",
+      "sha256": "f0c4520eae8dd48afa6aa2f9b902f385b819213c99c7797f35b545a4194ce54e",
+      "name": "ranges_null_not_array",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/signing_root_wrong_length.json",
+      "sha256": "13c9bec2c9a6dc89d47834902a5275f06332e9ea5455035f3fd60ee690ab6d4c",
+      "name": "signing_root_wrong_length",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/unknown_version.json",
+      "sha256": "aa6890b005a942050460461d18ecbefa1e56ac954f7b0d2f935f757697991e88",
+      "name": "unknown_version",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/version_5_rejected_by_v6_only.json",
+      "sha256": "bcc204b8ea8b702baeeb181cabcca54627f3e591488fd9924193bdd8eabf96c8",
+      "name": "version_5_rejected_by_v6_only",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_fail/wrong_genesis_validators_root.json",
+      "sha256": "a88f9bcff1da5e53f45b66dbc143b6126e6d4b4b4f8f53bfdac0df563995f858",
+      "name": "wrong_genesis_validators_root",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:specification"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/adjacent_ranges.json",
+      "sha256": "a4f3d82298b87f30fc80b63d1a173e35e82e6b8a34f81eb13de96b3fadae5da9",
+      "name": "adjacent_ranges",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/attestation_source_and_target_watermarks.json",
+      "sha256": "6276223aff904f6e73cb5b1552059d1746fa5cb1e26e1c871e889aa881e02942",
+      "name": "attestation_source_and_target_watermarks",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-3076:conditions-4-5"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/block_lower_watermark.json",
+      "sha256": "c267ee11edc5bb27e902281487db548f02933b68f164202ab01afc1f52fb55b8",
+      "name": "block_lower_watermark",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-3076:condition-2"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/builder_key_empty_blocks_attestations.json",
+      "sha256": "51ece471a0124ebddb43aae77866f7fb1f0c332a3226b543b17b23367ba38830",
+      "name": "builder_key_empty_blocks_attestations",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/disjoint_ranges_preserve_unused_gap.json",
+      "sha256": "8c456097ccb35c15b4a505911d2b304fa51f1560d32ccee107654ae9dfe8d53f",
+      "name": "disjoint_ranges_preserve_unused_gap",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/duplicate_pubkey_entries.json",
+      "sha256": "5a5e067b30108c6ccebeffd1d7cf887252731dcfcb1040da93537de9ea4a9cbe",
+      "name": "duplicate_pubkey_entries",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/duplicate_pubkey_histories_aggregate_before_minima.json",
+      "sha256": "630bd2c6aa5e0079253eb22e4d7a4ad8a0a90db660d6d126edc9c5a677cf5dfa",
+      "name": "duplicate_pubkey_histories_aggregate_before_minima",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/example_leaf_not_globally_reserved.json",
+      "sha256": "ffa3f6caa0f0f1f1c092862a35e9e13303236c95a2ae5abc5754c4d08c1a38bb",
+      "name": "example_leaf_not_globally_reserved",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/fresh_leaf_double_vote.json",
+      "sha256": "d65e7829767e20ddcfd225b8ea1137e16687e65777197d53762907bfe7808d0b",
+      "name": "fresh_leaf_double_vote",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/fresh_leaf_slashable_block.json",
+      "sha256": "92dc00c8fe79a80e88f9092725224951897cdca2e90a6c113a174b6b620e2fd1",
+      "name": "fresh_leaf_slashable_block",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/fresh_leaf_surround_attestation.json",
+      "sha256": "89a7458954060e5755aac3349ca9dd5e8e77d54bd33f0d8d329c70d7f6adac91",
+      "name": "fresh_leaf_surround_attestation",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/full_leaf_space_exhausted.json",
+      "sha256": "e590bcb55d490da2de28cc53d9a0d5196e26ecde33b15473f36a1fa6882421dd",
+      "name": "full_leaf_space_exhausted",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/gap_treated_as_used.json",
+      "sha256": "e107c26233b37df3b4da86d3ec2e9e4c3a2d8eb5661695efc1636e0da963c2e1",
+      "name": "gap_treated_as_used",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/genesis_attestation.json",
+      "sha256": "4c025caf720e1d119e79067891414425e488a48c690f854cd5b01b4f32873ae6",
+      "name": "genesis_attestation",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/idempotent_same_signing_root_reused_leaf.json",
+      "sha256": "0e15a28670854f6dc246631fde1a7dcb1bb100b605e65c1bf4d0d8d1c7f84906",
+      "name": "idempotent_same_signing_root_reused_leaf",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/inclusive_bounds_zero_and_max.json",
+      "sha256": "2b10ca8bd5bb6d13ea89c46f5d5c57a6ca8ec209df256bffd84d7f58ce3a5c6d",
+      "name": "inclusive_bounds_zero_and_max",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/inverted_epoch_history_preserved.json",
+      "sha256": "2f0b22c5ef6960d2118c5967002b4b82bcf8200c844734907fab52be5f427985",
+      "name": "inverted_epoch_history_preserved",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/known_zero_root_can_repeat.json",
+      "sha256": "78e4c64ee88b4890794e5691ae90ee41dcdb6a2ef1c54005afbf139e9a038005",
+      "name": "known_zero_root_can_repeat",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/missing_attestation_root.json",
+      "sha256": "d7ca191fef8483a0e7c9ee0f13f24418e02b730e095877d055dd8b0b2a087a7f",
+      "name": "missing_attestation_root",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/missing_block_root_is_not_zero.json",
+      "sha256": "edef73f301897f8a7140a0d67470008b979ca2cf4cf0b752f420ff21611c04fe",
+      "name": "missing_block_root_is_not_zero",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/multi_key_isolation.json",
+      "sha256": "41974158e48aa40062a151749390a4e5bbd4eab8d51e531780db8992069bedfa",
+      "name": "multi_key_isolation",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/multi_key_slashing_history_isolation.json",
+      "sha256": "b2a23b0de9bab79f4d04d1b88bffbede60e19f469bdb3a79f367afdb5d3917ab",
+      "name": "multi_key_slashing_history_isolation",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/multi_step_sequential_imports.json",
+      "sha256": "7e95baf9094392ba701eb5876fd8c51d986e9342a8c3853971822a5e840814c2",
+      "name": "multi_step_sequential_imports",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/overlapping_and_unsorted_ranges.json",
+      "sha256": "25aae8267abf9634fe0979e8057e60e266787fa87ba7dcc7f0adc512785d7f14",
+      "name": "overlapping_and_unsorted_ranges",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/repeat_attestation_fresh_leaf_strategy_difference.json",
+      "sha256": "dd5ec79357999f90bfc7b736709ecaf90c4b17a036738543e32abc930f87df59",
+      "name": "repeat_attestation_fresh_leaf_strategy_difference",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/repeat_block_fresh_leaf_strategy_difference.json",
+      "sha256": "4a58cf7b517c568e9e9cc0ed9515ce3bb8724cb1f017551d40805d650190352b",
+      "name": "repeat_block_fresh_leaf_strategy_difference",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-3076:conditions-1-2",
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/safe_slot_reused_leaf.json",
+      "sha256": "e558d6e719401bfdf80ce8d193be549f7b87a60462128659b3665c4c6d61f15d",
+      "name": "safe_slot_reused_leaf",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/sequential_attestation_import_floor.json",
+      "sha256": "832632251bd78b86be8201971bd073b5e4699cc9678e4ac02f0119e71330d83c",
+      "name": "sequential_attestation_import_floor",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/sequential_block_import_floor.json",
+      "sha256": "ccf0455d393916e63cc0a5292c9b4cf8d0cb3c9c47c1eaff54b23782fd2351d1",
+      "name": "sequential_block_import_floor",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-3076:advice-for-complete-databases",
+        "EIP-3076:condition-2"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/signed_message_state_survives_empty_import.json",
+      "sha256": "f18b0a1256c0f678ebc796a6c9e458e7d3c3cae5120d7c94297fd2b6725c9c03",
+      "name": "signed_message_state_survives_empty_import",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/single_leaf_pop_handoff.json",
+      "sha256": "396fca5915ad935e126f1ece6cb39972d1c3928def3ca80a6cac514f21758513",
+      "name": "single_leaf_pop_handoff",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/slashable_attestation_history_conditional_import.json",
+      "sha256": "4af2e6d316077dac7de55ff7e978d05d0738b11b3e14d9dca6884ccb4cd61585",
+      "name": "slashable_attestation_history_conditional_import",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/slashable_block_history_conditional_import.json",
+      "sha256": "f33fad87da5e9eba8441d36bd8a3124059f79f5b6dbd5ff6a8c24866c5a69ff0",
+      "name": "slashable_block_history_conditional_import",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/stale_and_empty_imports_never_erase_leaves.json",
+      "sha256": "cb6cca6ee807dcf0f79cb2e6fe8036dda37f56eb49e6a6d9189ca120e960189c",
+      "name": "stale_and_empty_imports_never_erase_leaves",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/stale_block_import_floor.json",
+      "sha256": "898857c5c93de9c5d38532d5e9e0271ef3a952628479a7ef5571d31aad99ea07",
+      "name": "stale_block_import_floor",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/successful_signing_consumes_leaf_across_message_types.json",
+      "sha256": "9bba2fd4911397ee4fc618d30622d61f89ef3b6d46fc6a24d18c1fab23d1b221",
+      "name": "successful_signing_consumes_leaf_across_message_types",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/uint64_slot_boundary.json",
+      "sha256": "c3696d4868be0684cabb7e7c6cc11902d8251b11551e7b370f8db57b81b459a4",
+      "name": "uint64_slot_boundary",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/unused_key_empty_ranges.json",
+      "sha256": "a32f045c7be040b59814db965744d01060dfc233dcff51632ba09fa6afa989f6",
+      "name": "unused_key_empty_ranges",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/within_import_attestation_gap_strategy_difference.json",
+      "sha256": "69fa4d97bae09dd071a2c9c3a6ca2fda1d7200dc66cb33beed322a178d3cad26",
+      "name": "within_import_attestation_gap_strategy_difference",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "eip8559/should_succeed/within_import_block_gap_strategy_difference.json",
+      "sha256": "b800e0429ef9acbd3b5aa4918e548aead0f391bc94649e7fd37b50404e7275a1",
+      "name": "within_import_block_gap_strategy_difference",
+      "profile": "eip8559",
+      "spec_refs": [
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "erc8570-duty/should_succeed/import_history_from_both_ranges.json",
+      "sha256": "a156220a11445a66be89448f4c78c1c863dc81fae68fea94e7569af543b52444",
+      "name": "import_history_from_both_ranges",
+      "profile": "erc8570-duty",
+      "spec_refs": [
+        "ERC-8570:leaf-ranges",
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "erc8570-duty/should_succeed/local_signing_history_enforced.json",
+      "sha256": "eeaf5da2cb7421f678ec5d78a6f069dbc60405b078ef679622692622a98d828a",
+      "name": "local_signing_history_enforced",
+      "profile": "erc8570-duty",
+      "spec_refs": [
+        "ERC-8570:definitions-history"
+      ]
+    },
+    {
+      "path": "erc8570-duty/should_succeed/signer_kind_partition_boundaries.json",
+      "sha256": "1992bdcda7a5c2725c2b0a4fdfb8d5f0e5e5f4d032233501f026085da8656447",
+      "name": "signer_kind_partition_boundaries",
+      "profile": "erc8570-duty",
+      "spec_refs": [
+        "ERC-8570:leaf-ranges"
+      ]
+    },
+    {
+      "path": "erc8570-duty/should_succeed/signer_kind_range_exhausted.json",
+      "sha256": "25e6bf44815ef0e84d3b05af276bbf2709ec5f6ece90f910bb4ae931d5e42f67",
+      "name": "signer_kind_range_exhausted",
+      "profile": "erc8570-duty",
+      "spec_refs": [
+        "ERC-8570:leaf-ranges"
+      ]
+    },
+    {
+      "path": "erc8570-occasional/should_succeed/import_history_from_both_ranges.json",
+      "sha256": "0394ef31265916e5bece93e516ed27f88623cd12b6978c21897e9ffe52410b16",
+      "name": "import_history_from_both_ranges",
+      "profile": "erc8570-occasional",
+      "spec_refs": [
+        "ERC-8570:leaf-ranges",
+        "EIP-8559:conditions"
+      ]
+    },
+    {
+      "path": "erc8570-occasional/should_succeed/local_signing_history_enforced.json",
+      "sha256": "d2ca2206bd0dc3286dd17a18d6aa3a09497eb59eb4e89f9e1f5a3fc02dda9ace",
+      "name": "local_signing_history_enforced",
+      "profile": "erc8570-occasional",
+      "spec_refs": [
+        "ERC-8570:definitions-history"
+      ]
+    },
+    {
+      "path": "erc8570-occasional/should_succeed/signer_kind_partition_boundaries.json",
+      "sha256": "eacda5c4c5f16675e989188cca325f894cece19d7d01cbcbdc746b391699f28d",
+      "name": "signer_kind_partition_boundaries",
+      "profile": "erc8570-occasional",
+      "spec_refs": [
+        "ERC-8570:leaf-ranges"
+      ]
+    },
+    {
+      "path": "erc8570-occasional/should_succeed/signer_kind_range_exhausted.json",
+      "sha256": "70cde57a25b66f25dadedd592075d4e9d0ba4fc66f116fa14d4acf4c73a201c1",
+      "name": "signer_kind_range_exhausted",
+      "profile": "erc8570-occasional",
+      "spec_refs": [
+        "ERC-8570:leaf-ranges"
+      ]
+    }
+  ]
+}

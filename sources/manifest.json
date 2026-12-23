@@ -1,0 +1,40 @@
+{
+  "format_version": "1",
+  "retrieved_date_utc": "2026-12-22",
+  "note": "Exact local contents are pinned by SHA-256. Initially retrieved from floating refs; on 2026-12-23 the snapshots were verified byte-for-byte against the current authoritative revisions recorded below. This is a dated check, not automatic tracking of future changes.",
+  "files": [
+    {
+      "path": "sources/eip-8559.md",
+      "sha256": "3de50d58541fc11b0731c8bd36b512d7cb5fd58bab53fd479e9c657d207d4817",
+      "url": "https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/eip-8559.md",
+      "canonical_url": "https://eips.ethereum.org/EIPS/eip-8559",
+      "status": "Draft",
+      "upstream_ref": "ethereum/EIPs:master (floating at retrieval)",
+      "verified_date_utc": "2026-12-23",
+      "verified_revision": "a38a2ca2e7cd25b32281c1c55eeccc290a2e77f8",
+      "immutable_url": "https://raw.githubusercontent.com/ethereum/EIPs/a38a2ca2e7cd25b32281c1c55eeccc290a2e77f8/EIPS/eip-8559.md"
+    },
+    {
+      "path": "sources/eip-3076.md",
+      "sha256": "59778ec2e103cc99d4a0da159b64a6137634bc6d10d20e016e31c8ee1444ace6",
+      "url": "https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/eip-3076.md",
+      "canonical_url": "https://eips.ethereum.org/EIPS/eip-3076",
+      "status": "Last Call",
+      "upstream_ref": "ethereum/EIPs:master (floating at retrieval)",
+      "verified_date_utc": "2026-12-23",
+      "verified_revision": "bd168d370b1298c123fe7442f8563075b4160cea",
+      "immutable_url": "https://raw.githubusercontent.com/ethereum/EIPs/bd168d370b1298c123fe7442f8563075b4160cea/EIPS/eip-3076.md"
+    },
+    {
+      "path": "sources/erc-8570.md",
+      "sha256": "eef6adcdea0752995722bcae9870c8f6ab0e825f463e14bc354678cd40081514",
+      "url": "https://raw.githubusercontent.com/ethereum/ERCs/refs/pull/2401/head/ERCS/erc-8570.md",
+      "canonical_url": "https://eip.tools/eip/8570",
+      "status": "Draft (pull request)",
+      "upstream_ref": "ethereum/ERCs:refs/pull/2401/head (floating at retrieval)",
+      "verified_date_utc": "2026-12-23",
+      "verified_revision": "25b16f9bc0899dd110798436a13f47fa4595a560",
+      "immutable_url": "https://raw.githubusercontent.com/nalepae/ERCs/25b16f9bc0899dd110798436a13f47fa4595a560/ERCS/erc-8570.md"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "format_version": "1",
+  "name": "interchange_array",
+  "description": "An interchange must be an object, not an array.",
+  "spec_refs": [
+    "EIP-8559:specification"
+  ],
+  "profile": "eip8559",
+  "genesis_validators_root": "0x1111111111111111111111111111111111111111111111111111111111111111",
+  "steps": [
+    {
+      "should_succeed": false,
+      "contains_slashable_data": false,
+      "interchange": [],
+      "blocks": [],
+      "attestations": [],
+      "messages": []
+    }
+  ]
+}

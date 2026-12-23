@@ -1,0 +1,805 @@
+{
+  "format_version": "1",
+  "target": {
+    "repository": "https://github.com/ethstaker/ethstaker-deposit-cli.git",
+    "revision": "3f8ac0156576b7c19df0183b53991e532c9baea1",
+    "module": "ethstaker_deposit.signing_protection",
+    "files": [
+      {
+        "path": "ethstaker_deposit/signing_protection.py",
+        "sha256": "af60dadfc06be4f8988f867a1c550c72f233026e09c8c646e11270c6f2cc2afc"
+      },
+      {
+        "path": "ethstaker_deposit/settings.py",
+        "sha256": "042f1107753f4b3bb05ec810e89e69fb40b606c5713e6cfaca36b6b3816cf1a6"
+      },
+      {
+        "path": "ethstaker_deposit/exceptions.py",
+        "sha256": "3860b3dfa3fcf2a306f0495a444de89933cc3ed0900bf42000d7263b1686928d"
+      },
+      {
+        "path": "ethstaker_deposit/__init__.py",
+        "sha256": "188b0f4156111845318a9c74c249f94514f4a2c8b477634420fc0cad24c8c65a"
+      },
+      {
+        "path": "ethstaker_deposit/VERSION",
+        "sha256": "d8cd4dfc22fcf918b45fd7f03e9b74d179f5a54373a85ac987c1ffc4b69f2258"
+      }
+    ]
+  },
+  "scope": "Fresh-history export and file-backed PoP leaf reservation; NOT a validator signing/slashing-protection adapter.",
+  "method": "Unmodified upstream public APIs; finite test-only randbelow candidates; synthetic identities; no signatures.",
+  "not_tested": [
+    "actual signatures or key generation",
+    "validator block/attestation authorization",
+    "a second independent consumer",
+    "crash durability",
+    "randomness quality",
+    "ERC-8570 recommended deterministic allocation"
+  ],
+  "summary": {
+    "checks": 53,
+    "passed": 39,
+    "failed": 6,
+    "interpretation_differences": 8
+  },
+  "checks": [
+    {
+      "name": "attestation_epoch_non_decimal",
+      "category": "interpretation",
+      "expected": "rejected",
+      "observed": "reserved",
+      "verdict": "interpretation_difference",
+      "fixture": "tests/generated/eip8559/should_fail/attestation_epoch_non_decimal.json",
+      "details": {
+        "file_changed": true,
+        "draws": [
+          1048575
+        ],
+        "reserved_leaf": "1048575",
+        "output_validation_issues": [
+          "integer_encoding"
+        ]
+      }
+    },
+    {
+      "name": "block_slot_above_uint64",
+      "category": "interpretation",
+      "expected": "rejected",
+      "observed": "reserved",
+      "verdict": "interpretation_difference",
+      "fixture": "tests/generated/eip8559/should_fail/block_slot_above_uint64.json",
+      "details": {
+        "file_changed": true,
+        "draws": [
+          1048575
+        ],
+        "reserved_leaf": "1048575",
+        "output_validation_issues": [
+          "integer_encoding"
+        ]
+      }
+    },
+    {
+      "name": "block_slot_non_decimal",
+      "category": "interpretation",
+      "expected": "rejected",
+      "observed": "reserved",
+      "verdict": "interpretation_difference",
+      "fixture": "tests/generated/eip8559/should_fail/block_slot_non_decimal.json",
+      "details": {
+        "file_changed": true,
+        "draws": [
+          1048575
+        ],
+        "reserved_leaf": "1048575",
+        "output_validation_issues": [
+          "integer_encoding"
+        ]
+      }
+    },
+    {
+      "name": "first_out_of_bounds_high",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "reserved",
+      "verdict": "failed",
+      "fixture": "tests/generated/eip8559/should_fail/first_out_of_bounds_high.json",
+      "details": {
+        "file_changed": true,
+        "draws": [
+          1048575
+        ],
+        "reserved_leaf": "1048575",
+        "output_validation_issues": [
+          "leaf_encoding"
+        ]
+      }
+    },
+    {
+      "name": "genesis_root_wrong_length",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_fail/genesis_root_wrong_length.json",
+      "details": {
+        "file_changed": false,
+        "draws": [],
+        "error": "<history.json> is not the EIP-8559 signing protection file of this key on this chain."
+      }
+    },
+    {
+      "name": "interchange_array",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_fail/interchange_array.json",
+      "details": {
+        "file_changed": false,
+        "draws": [],
+        "error": "<history.json> is not a valid EIP-8559 signing protection file: list indices must be integers or slices, not str"
+      }
+    },
+    {
+      "name": "interchange_null",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_fail/interchange_null.json",
+      "details": {
+        "file_changed": false,
+        "draws": [],
+        "error": "<history.json> is not a valid EIP-8559 signing protection file: 'NoneType' object is not subscriptable"
+      }
+    },
+    {
+      "name": "inverted_leaf_range",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "reserved",
+      "verdict": "failed",
+      "fixture": "tests/generated/eip8559/should_fail/inverted_leaf_range.json",
+      "details": {
+        "file_changed": true,
+        "draws": [
+          1048575
+        ],
+        "reserved_leaf": "1048575",
+        "output_validation_issues": [
+          "inverted_range"
+        ]
+      }
+    },
+    {
+      "name": "leaf_empty_string",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_fail/leaf_empty_string.json",
+      "details": {
+        "file_changed": false,
+        "draws": [],
+        "error": "<history.json> is not a valid EIP-8559 signing protection file: invalid literal for int() with base 10: ''"
+      }
+    },
+    {
+      "name": "leaf_exponent",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_fail/leaf_exponent.json",
+      "details": {
+        "file_changed": false,
+        "draws": [],
+        "error": "<history.json> is not a valid EIP-8559 signing protection file: invalid literal for int() with base 10: '1e1'"
+      }
+    },
+    {
+      "name": "leaf_fraction",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_fail/leaf_fraction.json",
+      "details": {
+        "file_changed": false,
+        "draws": [],
+        "error": "<history.json> is not a valid EIP-8559 signing protection file: invalid literal for int() with base 10: '1.0'"
+      }
+    },
+    {
+      "name": "leaf_hex_not_decimal",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_fail/leaf_hex_not_decimal.json",
+      "details": {
+        "file_changed": false,
+        "draws": [],
+        "error": "<history.json> is not a valid EIP-8559 signing protection file: invalid literal for int() with base 10: '0x10'"
+      }
+    },
+    {
+      "name": "leaf_json_number",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "reserved",
+      "verdict": "failed",
+      "fixture": "tests/generated/eip8559/should_fail/leaf_json_number.json",
+      "details": {
+        "file_changed": true,
+        "draws": [
+          1048575
+        ],
+        "reserved_leaf": "1048575",
+        "output_validation_issues": [
+          "schema"
+        ]
+      }
+    },
+    {
+      "name": "leaf_negative",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "reserved",
+      "verdict": "failed",
+      "fixture": "tests/generated/eip8559/should_fail/leaf_negative.json",
+      "details": {
+        "file_changed": true,
+        "draws": [
+          1048575
+        ],
+        "reserved_leaf": "1048575",
+        "output_validation_issues": [
+          "leaf_encoding"
+        ]
+      }
+    },
+    {
+      "name": "leaf_non_ascii_decimal",
+      "category": "interpretation",
+      "expected": "rejected",
+      "observed": "reserved",
+      "verdict": "interpretation_difference",
+      "fixture": "tests/generated/eip8559/should_fail/leaf_non_ascii_decimal.json",
+      "details": {
+        "file_changed": true,
+        "draws": [
+          1048575
+        ],
+        "reserved_leaf": "1048575",
+        "output_validation_issues": [
+          "leaf_encoding"
+        ]
+      }
+    },
+    {
+      "name": "leaf_null_endpoint",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_fail/leaf_null_endpoint.json",
+      "details": {
+        "file_changed": false,
+        "draws": [],
+        "error": "<history.json> is not a valid EIP-8559 signing protection file: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'"
+      }
+    },
+    {
+      "name": "leaf_out_of_bounds_high",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_fail/leaf_out_of_bounds_high.json",
+      "details": {
+        "file_changed": false,
+        "draws": [],
+        "error": "No unused leaf left in <history.json>: the key's leaves 0 to 1048575 are used."
+      }
+    },
+    {
+      "name": "leaf_plus_sign",
+      "category": "interpretation",
+      "expected": "rejected",
+      "observed": "reserved",
+      "verdict": "interpretation_difference",
+      "fixture": "tests/generated/eip8559/should_fail/leaf_plus_sign.json",
+      "details": {
+        "file_changed": true,
+        "draws": [
+          1048575
+        ],
+        "reserved_leaf": "1048575",
+        "output_validation_issues": [
+          "leaf_encoding"
+        ]
+      }
+    },
+    {
+      "name": "leaf_trailing_newline",
+      "category": "interpretation",
+      "expected": "rejected",
+      "observed": "reserved",
+      "verdict": "interpretation_difference",
+      "fixture": "tests/generated/eip8559/should_fail/leaf_trailing_newline.json",
+      "details": {
+        "file_changed": true,
+        "draws": [
+          1048575
+        ],
+        "reserved_leaf": "1048575",
+        "output_validation_issues": [
+          "leaf_encoding"
+        ]
+      }
+    },
+    {
+      "name": "leaf_whitespace",
+      "category": "interpretation",
+      "expected": "rejected",
+      "observed": "reserved",
+      "verdict": "interpretation_difference",
+      "fixture": "tests/generated/eip8559/should_fail/leaf_whitespace.json",
+      "details": {
+        "file_changed": true,
+        "draws": [
+          1048575
+        ],
+        "reserved_leaf": "1048575",
+        "output_validation_issues": [
+          "leaf_encoding"
+        ]
+      }
+    },
+    {
+      "name": "missing_data",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_fail/missing_data.json",
+      "details": {
+        "file_changed": false,
+        "draws": [],
+        "error": "<history.json> is not a valid EIP-8559 signing protection file: 'data'"
+      }
+    },
+    {
+      "name": "missing_metadata",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_fail/missing_metadata.json",
+      "details": {
+        "file_changed": false,
+        "draws": [],
+        "error": "<history.json> is not a valid EIP-8559 signing protection file: 'metadata'"
+      }
+    },
+    {
+      "name": "missing_pubkey",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_fail/missing_pubkey.json",
+      "details": {
+        "file_changed": false,
+        "draws": [],
+        "error": "<history.json> is not a valid EIP-8559 signing protection file: 'pubkey'"
+      }
+    },
+    {
+      "name": "missing_range_first",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_fail/missing_range_first.json",
+      "details": {
+        "file_changed": false,
+        "draws": [],
+        "error": "<history.json> is not a valid EIP-8559 signing protection file: 'first'"
+      }
+    },
+    {
+      "name": "missing_range_last",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_fail/missing_range_last.json",
+      "details": {
+        "file_changed": false,
+        "draws": [],
+        "error": "<history.json> is not a valid EIP-8559 signing protection file: 'last'"
+      }
+    },
+    {
+      "name": "missing_signed_attestations",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "reserved",
+      "verdict": "failed",
+      "fixture": "tests/generated/eip8559/should_fail/missing_signed_attestations.json",
+      "details": {
+        "file_changed": true,
+        "draws": [
+          1048575
+        ],
+        "reserved_leaf": "1048575",
+        "output_validation_issues": [
+          "schema"
+        ]
+      }
+    },
+    {
+      "name": "missing_signed_blocks",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "reserved",
+      "verdict": "failed",
+      "fixture": "tests/generated/eip8559/should_fail/missing_signed_blocks.json",
+      "details": {
+        "file_changed": true,
+        "draws": [
+          1048575
+        ],
+        "reserved_leaf": "1048575",
+        "output_validation_issues": [
+          "schema"
+        ]
+      }
+    },
+    {
+      "name": "missing_used_leaf_ranges",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_fail/missing_used_leaf_ranges.json",
+      "details": {
+        "file_changed": false,
+        "draws": [],
+        "error": "<history.json> is not a valid EIP-8559 signing protection file: 'used_leaf_ranges'"
+      }
+    },
+    {
+      "name": "numeric_version",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_fail/numeric_version.json",
+      "details": {
+        "file_changed": false,
+        "draws": [],
+        "error": "<history.json> is not the EIP-8559 signing protection file of this key on this chain."
+      }
+    },
+    {
+      "name": "pubkey_non_hex",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_fail/pubkey_non_hex.json",
+      "details": {
+        "file_changed": false,
+        "draws": [],
+        "error": "<history.json> is not a valid EIP-8559 signing protection file: non-hexadecimal number found in fromhex() arg at position 0"
+      }
+    },
+    {
+      "name": "pubkey_partial_byte",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_fail/pubkey_partial_byte.json",
+      "details": {
+        "file_changed": false,
+        "draws": [],
+        "error": "<history.json> is not a valid EIP-8559 signing protection file: non-hexadecimal number found in fromhex() arg at position 3"
+      }
+    },
+    {
+      "name": "ranges_null_not_array",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_fail/ranges_null_not_array.json",
+      "details": {
+        "file_changed": false,
+        "draws": [],
+        "error": "<history.json> is not a valid EIP-8559 signing protection file: 'NoneType' object is not iterable"
+      }
+    },
+    {
+      "name": "signing_root_wrong_length",
+      "category": "interpretation",
+      "expected": "rejected",
+      "observed": "reserved",
+      "verdict": "interpretation_difference",
+      "fixture": "tests/generated/eip8559/should_fail/signing_root_wrong_length.json",
+      "details": {
+        "file_changed": true,
+        "draws": [
+          1048575
+        ],
+        "reserved_leaf": "1048575",
+        "output_validation_issues": [
+          "signing_root_encoding"
+        ]
+      }
+    },
+    {
+      "name": "unknown_version",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_fail/unknown_version.json",
+      "details": {
+        "file_changed": false,
+        "draws": [],
+        "error": "<history.json> is not the EIP-8559 signing protection file of this key on this chain."
+      }
+    },
+    {
+      "name": "version_5_rejected_by_v6_only",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_fail/version_5_rejected_by_v6_only.json",
+      "details": {
+        "file_changed": false,
+        "draws": [],
+        "error": "<history.json> is not the EIP-8559 signing protection file of this key on this chain."
+      }
+    },
+    {
+      "name": "wrong_genesis_validators_root",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_fail/wrong_genesis_validators_root.json",
+      "details": {
+        "file_changed": false,
+        "draws": [],
+        "error": "<history.json> is not the EIP-8559 signing protection file of this key on this chain."
+      }
+    },
+    {
+      "name": "allocation_unused_key_empty_ranges",
+      "category": "leaf-reservation",
+      "expected": "reserved:0",
+      "observed": "reserved:0",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_succeed/unused_key_empty_ranges.json",
+      "details": {
+        "draws": [
+          0
+        ],
+        "history_preserved": true
+      }
+    },
+    {
+      "name": "allocation_single_leaf_pop_handoff",
+      "category": "leaf-reservation",
+      "expected": "reserved:1",
+      "observed": "reserved:1",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_succeed/single_leaf_pop_handoff.json",
+      "details": {
+        "draws": [
+          0,
+          1
+        ],
+        "history_preserved": true
+      }
+    },
+    {
+      "name": "allocation_inclusive_bounds_zero_and_max",
+      "category": "leaf-reservation",
+      "expected": "reserved:1",
+      "observed": "reserved:1",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_succeed/inclusive_bounds_zero_and_max.json",
+      "details": {
+        "draws": [
+          0,
+          1
+        ],
+        "history_preserved": true
+      }
+    },
+    {
+      "name": "allocation_overlapping_and_unsorted_ranges",
+      "category": "leaf-reservation",
+      "expected": "reserved:601",
+      "observed": "reserved:601",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_succeed/overlapping_and_unsorted_ranges.json",
+      "details": {
+        "draws": [
+          100,
+          525,
+          600,
+          601
+        ],
+        "history_preserved": true
+      }
+    },
+    {
+      "name": "allocation_adjacent_ranges",
+      "category": "leaf-reservation",
+      "expected": "reserved:31",
+      "observed": "reserved:31",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_succeed/adjacent_ranges.json",
+      "details": {
+        "draws": [
+          20,
+          21,
+          31
+        ],
+        "history_preserved": true
+      }
+    },
+    {
+      "name": "allocation_disjoint_ranges_preserve_unused_gap",
+      "category": "leaf-reservation",
+      "expected": "reserved:250",
+      "observed": "reserved:250",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_succeed/disjoint_ranges_preserve_unused_gap.json",
+      "details": {
+        "draws": [
+          200,
+          300,
+          250
+        ],
+        "history_preserved": true
+      }
+    },
+    {
+      "name": "allocation_gap_treated_as_used",
+      "category": "leaf-reservation",
+      "expected": "reserved:35777",
+      "observed": "reserved:35777",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_succeed/gap_treated_as_used.json",
+      "details": {
+        "draws": [
+          32768,
+          35775,
+          35776,
+          35777
+        ],
+        "history_preserved": true
+      }
+    },
+    {
+      "name": "allocation_duplicate_pubkey_entries",
+      "category": "leaf-reservation",
+      "expected": "reserved:4",
+      "observed": "reserved:4",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_succeed/duplicate_pubkey_entries.json",
+      "details": {
+        "draws": [
+          1,
+          10,
+          4
+        ],
+        "history_preserved": true
+      }
+    },
+    {
+      "name": "allocation_multi_key_isolation",
+      "category": "leaf-reservation",
+      "expected": "reserved:5000",
+      "observed": "reserved:5000",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_succeed/multi_key_isolation.json",
+      "details": {
+        "draws": [
+          500,
+          5000
+        ],
+        "history_preserved": true
+      }
+    },
+    {
+      "name": "allocation_full_leaf_space_exhausted",
+      "category": "leaf-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": "tests/generated/eip8559/should_succeed/full_leaf_space_exhausted.json",
+      "details": {
+        "draws": [],
+        "history_preserved": true
+      }
+    },
+    {
+      "name": "fresh_key_export",
+      "category": "export",
+      "expected": "valid empty v6 history",
+      "observed": "valid empty v6 history",
+      "verdict": "passed",
+      "fixture": null,
+      "details": {}
+    },
+    {
+      "name": "preserve_other_keys_and_message_histories",
+      "category": "reservation-persistence",
+      "expected": "reserve 10 and preserve all other records",
+      "observed": "reserved",
+      "verdict": "passed",
+      "fixture": null,
+      "details": {}
+    },
+    {
+      "name": "sequential_reservations_consume_leaves",
+      "category": "reservation-persistence",
+      "expected": "reserve 7 then 8",
+      "observed": "reserve 7 then 8",
+      "verdict": "passed",
+      "fixture": null,
+      "details": {}
+    },
+    {
+      "name": "upstream_export_to_reference_consumer",
+      "category": "one-way-interoperability",
+      "expected": "import and block 7/8; permit 9",
+      "observed": "matched",
+      "verdict": "passed",
+      "fixture": null,
+      "details": {
+        "producer": "ethstaker-deposit-cli",
+        "consumer": "our reference model"
+      }
+    },
+    {
+      "name": "pruned_devnet_key_exhaustion",
+      "category": "upstream-specific-contract",
+      "expected": "16 distinct reservations then rejection",
+      "observed": "matched",
+      "verdict": "passed",
+      "fixture": null,
+      "details": {}
+    },
+    {
+      "name": "occasional_exhaustion_no_general_fallback",
+      "category": "leaf-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": null,
+      "details": {}
+    },
+    {
+      "name": "mismatched_key_identity",
+      "category": "invalid-interchange-reservation",
+      "expected": "rejected",
+      "observed": "rejected",
+      "verdict": "passed",
+      "fixture": null,
+      "details": {}
+    }
+  ]
+}

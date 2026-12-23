@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eip8559"
+version = "0.1.0"
+description = "A defensive conformance suite for EIP-8559"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "CC0-1.0"
+license-files = ["LICENSE"]
+dependencies = ["jsonschema>=4.23,<5"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<10",
+    "hypothesis>=6,<7",
+    "ruff>=0.11,<1",
+    "pytest-cov>=6,<8",
+]
+# Only needed to import the upstream deposit CLI's settings module. The signing
+# protection integration never imports its key generation/signature code.
+integration = ["eth-utils>=6,<7"]
+
+[project.urls]
+Repository = "https://github.com/acamposuribe/eip-8559-interchange-tests"
+Issues = "https://github.com/acamposuribe/eip-8559-interchange-tests/issues"
+Documentation = "https://github.com/acamposuribe/eip-8559-interchange-tests#readme"
+
+[project.scripts]
+eip8559 = "eip8559.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+eip8559 = ["schemas/*.json", "integrations/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+# Source snapshots must remain byte-for-byte identical, including fenced code.
+extend-exclude = ["sources"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

@@ -1,0 +1,67 @@
+{
+  "format_version": "1",
+  "name": "multi_key_slashing_history_isolation",
+  "description": "One key's block/attestation history does not constrain another.",
+  "spec_refs": [
+    "EIP-8559:conditions"
+  ],
+  "profile": "eip8559",
+  "genesis_validators_root": "0x1111111111111111111111111111111111111111111111111111111111111111",
+  "steps": [
+    {
+      "should_succeed": true,
+      "contains_slashable_data": false,
+      "interchange": {
+        "metadata": {
+          "interchange_format_version": "6",
+          "genesis_validators_root": "0x1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        "data": [
+          {
+            "pubkey": "0xa1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "used_leaf_ranges": [],
+            "signed_blocks": [
+              {
+                "slot": "100",
+                "signing_root": "0x0101010101010101010101010101010101010101010101010101010101010101"
+              }
+            ],
+            "signed_attestations": [
+              {
+                "source_epoch": "10",
+                "target_epoch": "20",
+                "signing_root": "0x0101010101010101010101010101010101010101010101010101010101010101"
+              }
+            ]
+          },
+          {
+            "pubkey": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+            "used_leaf_ranges": [],
+            "signed_blocks": [],
+            "signed_attestations": []
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "pubkey": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+          "leaf_index": "1",
+          "should_succeed": true,
+          "slot": "100",
+          "signing_root": "0x0202020202020202020202020202020202020202020202020202020202020202"
+        }
+      ],
+      "attestations": [
+        {
+          "pubkey": "0xb2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+          "leaf_index": "2",
+          "should_succeed": true,
+          "source_epoch": "10",
+          "target_epoch": "20",
+          "signing_root": "0x0202020202020202020202020202020202020202020202020202020202020202"
+        }
+      ],
+      "messages": []
+    }
+  ]
+}
